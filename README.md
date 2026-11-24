@@ -27,7 +27,7 @@
 |---|---|
 | `snu_taxi` (이 저장소) | 프로젝트 개요, design doc, 발표 자료 |
 | [`SNU_Tak_RL`](https://github.com/SNU-Tak/SNU_Tak_RL) | 주행 정책 학습: PlanT 2.0 데이터, GPU 배치 시뮬레이터(minisim), BC → RL, 체크포인트 |
-| [`carla_snu_taxi_project`](https://github.com/SNU-Tak/carla_snu_taxi_project) | CARLA 스택 bringup(launch·설정·RViz), 하위 제어기와 CARLA 어댑터, 워크스페이스 목록(`.repos`) |
+| [`carla_snu_taxi_project`](https://github.com/SNU-Tak/carla_snu_taxi_project) | CARLA 스택 bringup(launch·설정·RViz), 하위 제어기와 CARLA 어댑터, 워크스페이스 목록(`.repos`) (INRoL 연구실 저장소를 수정해 사용, Apache-2.0) |
 | [`snu_taxi_sampling_planner`](https://github.com/SNU-Tak/snu_taxi_sampling_planner) | 규칙 기반 baseline local planner (`planner:=sampling`, 기본) |
 | [`snu_taxi_rl_planner`](https://github.com/SNU-Tak/snu_taxi_rl_planner) | 학습 정책 local planner: `SNU_Tak_RL` 체크포인트를 CARLA 스택에서 실행 (`planner:=rl`) |
 | [`snu_taxi_actuation`](https://github.com/SNU-Tak/snu_taxi_actuation) | 공통 구동 층: (a, κ) → 앞·뒤 조향각과 속도·가속 명령 |

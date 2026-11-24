@@ -22,6 +22,7 @@
 |---|---|---|
 | `snu_taxi` (이 저장소) | 프로젝트 개요, design doc, 발표 자료 | 사용 중 |
 | `SNU_Tak` | 주행 정책 학습 (PlanT 2.0 데이터, GPU 배치 시뮬레이터, BC → RL) | organization으로 이전 예정 |
+| [`snu_taxi_rl_planner`](https://github.com/SNU-Tak/snu_taxi_rl_planner) | RL baseline: 학습 정책 체크포인트를 CARLA 스택에서 돌리는 ROS 노드 (`planner:=rl`) | 사용 중 |
 | 시뮬레이션 스택 (ROS 2 Humble) | CARLA bringup, 전역 경로(lane graph), baseline planner, 제어 | 정리 후 업로드 예정 |
 
 ## 시스템 구성

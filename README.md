@@ -66,6 +66,24 @@ CARLA (snu_eng_upper)
   규약으로 연결합니다. 앞 객체와의 TTC로 가속도만 제한하는 안전 투영이 있습니다.
 - 두 planner는 같은 구동 층·하위 제어기를 거치므로, 차이는 planner에서만 나옵니다.
 
+## 최종 보고서 재현 (2026-12-07)
+
+보고서에 쓴 코드 버전입니다. 각 저장소를 이 커밋으로 checkout하면 같은 결과가 나옵니다.
+
+| 저장소 | 커밋 | 쓰임 |
+|---|---|---|
+| `SNU_Tak_RL` (`main`) | `97df56f` | 학습·시뮬레이터 평가, 최종 체크포인트 `checkpoints/sim_v13h/sim_v13h_rl_00300.pt` (git LFS) |
+| `snu_taxi_rl_planner` (`main`) | `74f6090` | 학습 정책 노드 (go 신호 포함) |
+| `snu_taxi_sampling_planner` | `d09c0b4` | baseline A0 |
+| `snu_taxi_actuation` | `2c82415` | 공통 구동 층 |
+| `snu_taxi_eval` | `df8ff4e` | CARLA 평가 하네스와 eval set v2 (202 configs) |
+| `carla_snu_taxi_project` | `7f615c7` | CARLA 스택 bringup |
+
+- **시뮬레이터 표와 GIF:** `SNU_Tak_RL`에서 `tools/repro/reproduce.sh` 한 번 (GPU 1장, 약 35–45분).
+  자세한 내용은 그 저장소의 [REPRODUCE.md](https://github.com/SNU-Tak/SNU_Tak_RL/blob/main/REPRODUCE.md).
+- **CARLA 표:** `snu_taxi_eval`의 `harness/run_all.sh OUT_DIR <arm>`. arm은 `harness/arms.yaml`에 위 체크포인트로 추가합니다
+  (REPRODUCE.md 2절).
+
 ## 일정
 
 1. 일부 구현 후 5분 발표 (완료)

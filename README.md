@@ -72,7 +72,7 @@ CARLA (snu_eng_upper)
 
 | 저장소 | 커밋 | 쓰임 |
 |---|---|---|
-| `SNU_Tak_RL` (`main`) | `97df56f` | 학습·시뮬레이터 평가, 최종 체크포인트 `checkpoints/sim_v13h/sim_v13h_rl_00300.pt` (git LFS) |
+| `SNU_Tak_RL` (`main`) | `d3036c8` | 학습·시뮬레이터 평가, 최종 체크포인트 `checkpoints/sim_v13h/sim_v13h_rl_00300.pt` (git LFS) |
 | `snu_taxi_rl_planner` (`main`) | `74f6090` | 학습 정책 노드 (go 신호 포함) |
 | `snu_taxi_sampling_planner` | `d09c0b4` | baseline A0 |
 | `snu_taxi_actuation` | `2c82415` | 공통 구동 층 |

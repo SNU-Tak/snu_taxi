@@ -72,17 +72,18 @@ CARLA (snu_eng_upper)
 
 | 저장소 | 커밋 | 쓰임 |
 |---|---|---|
-| `SNU_Tak_RL` (`main`) | `3749159` | 학습·시뮬레이터 평가, 최종 체크포인트 `checkpoints/sim_v13h/sim_v13h_rl_00300.pt` (git LFS) |
-| `snu_taxi_rl_planner` (`main`) | `a374c09` | 학습 정책 노드 (go 신호 포함) |
+| `SNU_Tak_RL` (`main`) | `8b8e1d4` | 학습·시뮬레이터 평가, 최종 체크포인트 `checkpoints/sim_v13h/sim_v13h_rl_00300.pt` (git LFS) |
+| `snu_taxi_rl_planner` (`main`) | `3914355` | 학습 정책 노드 (go 신호 포함) |
 | `snu_taxi_sampling_planner` | `d09c0b4` | baseline A0 |
 | `snu_taxi_actuation` | `2c82415` | 공통 구동 층 |
 | `snu_taxi_eval` | `df8ff4e` | CARLA 평가 하네스와 eval set v2 (202 configs) |
-| `carla_snu_taxi_project` | `7f615c7` | CARLA 스택 bringup |
+| `carla_snu_taxi_project` | `5be5967` | CARLA 스택 bringup |
 
+- **학습 정책 환경:** `SNU_Tak_RL`에서 `tools/setup_env.sh` 한 번(conda env, PolicyFlow, git LFS 체크포인트, CPU 점검 1분).
 - **시뮬레이터 표와 GIF:** `SNU_Tak_RL`에서 `tools/repro/reproduce.sh` 한 번 (GPU 1장, 약 35–45분).
   자세한 내용은 그 저장소의 [REPRODUCE.md](https://github.com/SNU-Tak/SNU_Tak_RL/blob/main/REPRODUCE.md).
 - **CARLA 표:** `snu_taxi_eval`의 `harness/run_all.sh OUT_DIR <arm>`. arm은 `harness/arms.yaml`에 위 체크포인트로 추가합니다
-  (REPRODUCE.md 2절).
+  (REPRODUCE.md 2절). 후방 TTC 필터는 `PLANTSIM_REAR_GUARD=1`을 붙여 실행합니다.
 
 ## 일정
 

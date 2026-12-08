@@ -110,8 +110,8 @@ pip install PythonAPI/carla/dist/carla-0.9.16-cp310-cp310-linux_x86_64.whl
 | `snu_taxi_rl_planner` (`main`) | `3914355` | 학습 정책 노드 (go 신호 포함) |
 | `snu_taxi_sampling_planner` | `d09c0b4` | baseline A0 |
 | `snu_taxi_actuation` | `2c82415` | 공통 구동 층 |
-| `snu_taxi_eval` | `53ca249` | CARLA 평가 하네스, 최종 세트(211개, 공식 207), challenge·발표 장면. 최종 정책 arm `PF` |
-| `carla_snu_taxi_project` | `5be5967` | CARLA 스택 bringup |
+| `snu_taxi_eval` | `e5d579a` | CARLA 평가 하네스, 최종 세트(211개, 공식 207), challenge·발표 장면, 기준 결과와 집계 도구. 최종 정책 arm `PF` |
+| `carla_snu_taxi_project` | `34f77a2` | CARLA 스택 bringup |
 | `snu_taxi_offline_route` | `32b10d4` | 오프라인 지도(미리 추출)와 전역 경로 계획 |
 | `snu_taxi_perception` | `9a7c0e9` | CARLA GT 중계 |
 | `snu_taxi_interfaces` | `0f8458c` | 공유 메시지 |
@@ -120,7 +120,9 @@ pip install PythonAPI/carla/dist/carla-0.9.16-cp310-cp310-linux_x86_64.whl
 - **학습 정책 환경:** `SNU_Tak_RL`에서 `tools/setup_env.sh` 한 번(conda env, PolicyFlow, git LFS 체크포인트, CPU 점검 1분).
 - **시뮬레이터 표와 GIF:** `SNU_Tak_RL`에서 `tools/repro/reproduce.sh` 한 번 (GPU 1장, 약 35–45분).
   자세한 내용은 그 저장소의 [REPRODUCE.md](https://github.com/SNU-Tak/SNU_Tak_RL/blob/main/REPRODUCE.md).
-- **CARLA 표:** 위 맵을 띄우고 `snu_taxi_eval`에서 `harness/run_all.sh OUT_DIR A0v2 PF`(sampling, 최종 PlanT).
+- **CARLA 표:** `snu_taxi_eval`에서 `python3 harness/final_tally.py`가 보고서 표(성공률, 95 % CI, 승차감)를 기준 결과에서 다시 냅니다.
+  직접 다시 돌리려면 `harness/run_all.sh results/repro A0v2,PF --set-arg rl_python=<PlanT 환경의 python>`(sampling, 최종 PlanT;
+  arm당 약 4–5시간) 뒤에 그 README의 "최종 결과 재현" 순서로 비교합니다.
   `PF`는 `SNU_Tak_RL`이 워크스페이스의 `src/SNU_Tak`에 있다고 봅니다(다른 곳이면 `harness/arms.yaml`의 경로를 바꿈).
   후방 TTC 필터는 `PLANTSIM_REAR_GUARD=1`을 붙여 실행합니다.
 

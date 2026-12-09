@@ -118,18 +118,18 @@ scripts/install_prereqs.sh       # 처음 한 번: Miniconda, git-lfs (sudo 없�
 | 결과 | 만드는 곳 |
 |---|---|
 | 시뮬레이터 단계별 표 (중간 발표 0.447 → 최종 0.712, sampling planner 0.707), 장면 종류별 표, GIF | `SNU_Tak_RL` `tools/repro/reproduce.sh` (seed 고정) |
-| CARLA 최종 세트 표 (sampling 206 / 207, PlanT 192 / 205, 95 % CI, 승차감) | `snu_taxi_eval` `harness/final_tally.py` ← `reference/final_20261207*.csv` |
+| CARLA 최종 세트 표 (sampling 206 / 207, PlanT 192 / 205, PlanT + 후방 필터 196 / 205, 95 % CI, McNemar, 실패 원인, 승차감), 그림 | `snu_taxi_eval` `harness/final_tally.py` ← `reference/final_20261207*.csv` |
 | CARLA 평가 재실행 (영상, 판정, 기준 결과와 라벨 대조) | `snu_taxi_eval` `harness/run_eval.sh` |
 
-고정한 커밋 (`snu_tak_reproduce`의 submodule과 같음):
+고정한 커밋 (보고서의 `snu_tak_reproduce` `6576c93`의 submodule과 같음):
 
 | 저장소 | 커밋 | 쓰임 |
 |---|---|---|
-| `SNU_Tak_RL` | `869b97e` | 학습·시뮬레이터 평가, 최종 체크포인트 `checkpoints/sim_v13h/sim_v13h_rl_00300.pt` (git LFS) |
-| `snu_taxi_rl_planner` | `3914355` | 학습 정책 노드 (go 신호 포함) |
-| `snu_taxi_sampling_planner` | `5bb4cc4` | baseline A0 (결과를 낸 `d09c0b4` 이후 README만 바뀜) |
+| `SNU_Tak_RL` | `07c5be2` | 학습·시뮬레이터 평가, 최종 체크포인트 `checkpoints/sim_v13h/sim_v13h_rl_00300.pt` (git LFS) |
+| `snu_taxi_rl_planner` | `32a4497` | 학습 정책 노드 (go 신호 포함) |
+| `snu_taxi_sampling_planner` | `7e0607d` | baseline A0 (결과를 낸 `d09c0b4` 이후 문서와 선택 옵션(결정 시간 기록, 기본 꺼짐)만 바뀜) |
 | `snu_taxi_actuation` | `2c82415` | 공통 구동 층 |
-| `snu_taxi_eval` | `5846175` | CARLA 평가 하네스, 최종 세트(211개, 공식 207), 기준 결과, `run_eval.sh`. 최종 정책 arm `PF` |
+| `snu_taxi_eval` | `2773fb6` | CARLA 평가 하네스, 최종 세트(211개, 공식 207), 기준 결과(후방 필터 포함), 횡단보도 배치 파일, `run_eval.sh`. 최종 정책 arm `PF` |
 | `carla_snu_taxi_project` | `4eb6369` | CARLA 스택 bringup |
 | `snu_taxi_offline_route` | `9342215` | 오프라인 지도(미리 추출)와 전역 경로 계획 |
 | `snu_taxi_perception` | `9a7c0e9` | CARLA GT 중계 |

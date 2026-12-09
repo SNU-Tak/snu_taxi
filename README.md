@@ -26,6 +26,7 @@
 | 저장소 | 내용 |
 |---|---|
 | `snu_taxi` (이 저장소) | 프로젝트 개요, design doc, final 발표 자료, 재현용 커밋 목록 |
+| [`snu_tak_reproduce`](https://github.com/SNU-Tak/snu_tak_reproduce) | 최종 보고서 재현: 아래 저장소들을 보고서 커밋으로 고정한 submodule + `reproduce.sh` 한 명령 |
 | [`SNU_Tak_RL`](https://github.com/SNU-Tak/SNU_Tak_RL) | 주행 정책 학습: PlanT 2.0 데이터, GPU 배치 시뮬레이터(minisim), BC → RL, 체크포인트 |
 | [`carla_snu_taxi_project`](https://github.com/SNU-Tak/carla_snu_taxi_project) | CARLA 스택 bringup(launch·설정·RViz), 하위 제어기와 CARLA 어댑터, 워크스페이스 목록(`.repos`) (INRoL 연구실 저장소를 수정해 사용, Apache-2.0) |
 | [`snu_taxi_sampling_planner`](https://github.com/SNU-Tak/snu_taxi_sampling_planner) | 규칙 기반 baseline local planner (`planner:=sampling`, 기본) |
@@ -100,29 +101,44 @@ pip install PythonAPI/carla/dist/carla-0.9.16-cp310-cp310-linux_x86_64.whl
 
 - 맵 이름은 `snu_eng_upper`, 서버 기본 상한은 10 FPS입니다. Vulkan을 지원하는 GPU·드라이버가 필요합니다.
 
-## 최종 보고서 재현 (2026-12-07)
+## 최종 보고서 재현
 
-보고서에 쓴 코드 버전입니다. 각 저장소를 이 커밋으로 checkout하면 같은 결과가 나옵니다.
+보고서의 정량 결과는 [`snu_tak_reproduce`](https://github.com/SNU-Tak/snu_tak_reproduce)에서 명령 하나로 다시 만듭니다.
+이 저장소는 아래 팀 저장소들을 보고서 때 커밋으로 고정한 git submodule(`ws/src/`)과 재현 스크립트로 이루어져 있습니다.
+sudo, ROS, Docker는 필요 없습니다(ROS 2 Humble은 conda 환경으로 설치). NVIDIA GPU와 드라이버만 있으면 됩니다.
+
+```bash
+git clone --recursive https://github.com/SNU-Tak/snu_tak_reproduce.git && cd snu_tak_reproduce
+scripts/install_prereqs.sh       # 처음 한 번: Miniconda, git-lfs (sudo 없이)
+./reproduce.sh                   # 시뮬레이터 표·GIF (GPU 약 40분) + CARLA 표 (보고서 실행의 에피소드 라벨에서 집계)
+./reproduce.sh --carla           # + CARLA 평가 확인: 정류장 출발 1개 장면을 sampling / PlanT / PlanT + 후방 필터로 (영상 포함)
+./reproduce.sh --carla-full      # + 최종 세트 211개 전체 (planner당 약 5시간)
+```
+
+| 결과 | 만드는 곳 |
+|---|---|
+| 시뮬레이터 단계별 표 (중간 발표 0.447 → 최종 0.712, sampling planner 0.707), 장면 종류별 표, GIF | `SNU_Tak_RL` `tools/repro/reproduce.sh` (seed 고정) |
+| CARLA 최종 세트 표 (sampling 206 / 207, PlanT 192 / 205, 95 % CI, 승차감) | `snu_taxi_eval` `harness/final_tally.py` ← `reference/final_20261207*.csv` |
+| CARLA 평가 재실행 (영상, 판정, 기준 결과와 라벨 대조) | `snu_taxi_eval` `harness/run_eval.sh` |
+
+고정한 커밋 (`snu_tak_reproduce`의 submodule과 같음):
 
 | 저장소 | 커밋 | 쓰임 |
 |---|---|---|
-| `SNU_Tak_RL` (`main`) | `640383d` | 학습·시뮬레이터 평가, 최종 체크포인트 `checkpoints/sim_v13h/sim_v13h_rl_00300.pt` (git LFS) |
-| `snu_taxi_rl_planner` (`main`) | `3914355` | 학습 정책 노드 (go 신호 포함) |
-| `snu_taxi_sampling_planner` | `d09c0b4` | baseline A0 |
+| `SNU_Tak_RL` | `869b97e` | 학습·시뮬레이터 평가, 최종 체크포인트 `checkpoints/sim_v13h/sim_v13h_rl_00300.pt` (git LFS) |
+| `snu_taxi_rl_planner` | `3914355` | 학습 정책 노드 (go 신호 포함) |
+| `snu_taxi_sampling_planner` | `5bb4cc4` | baseline A0 (결과를 낸 `d09c0b4` 이후 README만 바뀜) |
 | `snu_taxi_actuation` | `2c82415` | 공통 구동 층 |
-| `snu_taxi_eval` | `53ca249` | CARLA 평가 하네스, 최종 세트(211개, 공식 207), challenge·발표 장면. 최종 정책 arm `PF` |
-| `carla_snu_taxi_project` | `5be5967` | CARLA 스택 bringup |
-| `snu_taxi_offline_route` | `32b10d4` | 오프라인 지도(미리 추출)와 전역 경로 계획 |
+| `snu_taxi_eval` | `5846175` | CARLA 평가 하네스, 최종 세트(211개, 공식 207), 기준 결과, `run_eval.sh`. 최종 정책 arm `PF` |
+| `carla_snu_taxi_project` | `4eb6369` | CARLA 스택 bringup |
+| `snu_taxi_offline_route` | `9342215` | 오프라인 지도(미리 추출)와 전역 경로 계획 |
 | `snu_taxi_perception` | `9a7c0e9` | CARLA GT 중계 |
 | `snu_taxi_interfaces` | `0f8458c` | 공유 메시지 |
 | `carla-ros-bridge` / `ros-carla-msgs` | `f1b60ee` / `9e14e54` | CARLA ROS bridge |
 
-- **학습 정책 환경:** `SNU_Tak_RL`에서 `tools/setup_env.sh` 한 번(conda env, PolicyFlow, git LFS 체크포인트, CPU 점검 1분).
-- **시뮬레이터 표와 GIF:** `SNU_Tak_RL`에서 `tools/repro/reproduce.sh` 한 번 (GPU 1장, 약 35–45분).
-  자세한 내용은 그 저장소의 [REPRODUCE.md](https://github.com/SNU-Tak/SNU_Tak_RL/blob/main/REPRODUCE.md).
-- **CARLA 표:** 위 맵을 띄우고 `snu_taxi_eval`에서 `harness/run_all.sh OUT_DIR A0v2 PF`(sampling, 최종 PlanT).
-  `PF`는 `SNU_Tak_RL`이 워크스페이스의 `src/SNU_Tak`에 있다고 봅니다(다른 곳이면 `harness/arms.yaml`의 경로를 바꿈).
-  후방 TTC 필터는 `PLANTSIM_REAR_GUARD=1`을 붙여 실행합니다.
+- 후방 TTC 필터(보고서에 덧붙인 결과, 제출 정책에는 없음)는 `snu_taxi_eval` `harness/run_eval.sh --rear-filter`로 켭니다.
+- 저장소를 따로 쓸 때: `SNU_Tak_RL`의 [REPRODUCE.md](https://github.com/SNU-Tak/SNU_Tak_RL/blob/main/REPRODUCE.md)(시뮬레이터, 학습),
+  `snu_taxi_eval` README "준비"(네이티브 ROS 2 Humble 워크스페이스).
 
 ## 일정
 
